@@ -1,0 +1,40 @@
+name: Build IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: XcodeGenでプロジェクト生成
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: ビルド (署名なし)
+        run: |
+          xcodebuild -project DanYoke.xcodeproj \
+            -scheme DanYoke \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO
+
+      - name: ipaにまとめる
+        run: |
+          mkdir Payload
+          cp -r build/Build/Products/Release-iphoneos/DanYoke.app Payload/
+          zip -r DanYoke-unsigned.ipa Payload
+
+      - name: アップロード
+        uses: actions/upload-artifact@v4
+        with:
+          name: DanYoke-unsigned
+          path: DanYoke-unsigned.ipa
+
+
