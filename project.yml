@@ -1,0 +1,26 @@
+name: Danyoke
+options:
+  bundleIdentifierPrefix: com.yourname
+targets:
+  DanYoke:
+    type: application
+    platform: iOS
+    sources: [DanYoke]
+    info:
+      path: DanYoke/Info.plist
+      properties:
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+  DanYokeExt:
+    type: app-extension
+    platform: iOS
+    sources: [DanYokeExt]
+    dependencies:
+      - target: DanYoke
+    info:
+      path: DanYokeExt/Info.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.broadcast-services-upload
+          NSExtensionPrincipalClass: SampleHandler
+          RPBroadcastScreenName: 弾除け
+
